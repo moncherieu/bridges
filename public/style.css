@@ -1,0 +1,108 @@
+body { font-family: 'Kanit', sans-serif; background-color: #000; color: #FFD700; margin: 0; user-select: none; }
+#login-container { height: 100vh; display: flex; justify-content: center; align-items: center; background: radial-gradient(circle, #1a1a1a 0%, #000 100%); }
+
+.login-box { 
+    background: #111; 
+    padding: 2rem; /* ลด padding ลงนิดนึง */
+    border: 2px solid #FFD700; 
+    border-radius: 15px; 
+    text-align: center; 
+    width: 300px; 
+}
+
+/* --- แก้จุดที่ 3: ลดขนาดฟอนต์หน้า Login --- */
+.login-box h1 {
+    font-size: 1.5rem; /* เล็กลง (เดิม 2rem) */
+    margin-bottom: 0.5rem;
+}
+
+input { width: 100%; padding: 10px; margin: 8px 0; background: #222; border: 1px solid #444; color: #fff; border-radius: 5px; box-sizing: border-box; }
+button { width: 100%; padding: 10px; background-color: #FFD700; color: #000; border: none; font-weight: bold; cursor: pointer; border-radius: 5px; margin-top: 10px; font-size: 0.9rem; }
+button:hover { background-color: #e6c200; }
+
+.header { padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #333; background: #050505; }
+
+/* --- แก้จุดที่ 4: ลดขนาดฟอนต์หัวเว็บ (Dashboard) --- */
+.header h2 {
+    font-size: 1.2rem; /* เล็กลง (เดิม 1.5rem) */
+    margin: 0;
+}
+
+.logout-btn { background: transparent; border: 1px solid #FFD700; color: #FFD700; width: auto; padding: 5px 15px; font-size: 0.8rem; }
+.logout-btn:hover { background: #FFD700; color: #000; }
+
+.grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; padding: 40px; max-width: 1000px; margin: auto; }
+.slot { background: #0a0a0a; height: 250px; border: 2px dashed #333; border-radius: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; overflow: hidden; transition: 0.3s; }
+.slot:hover { border-color: #FFD700; }
+.slot img.preview { width: 100%; height: 100%; object-fit: contain; background: #000; }
+.delete-btn { position: absolute; top: 5px; right: 5px; background: #ff3333; width: 25px; height: 25px; border-radius: 50%; color: white; border: none; cursor: pointer; z-index: 10; font-size: 0.8rem; display: flex; justify-content: center; align-items: center; }
+.empty-text { color: #555; font-size: 2.5rem; }
+
+.project-details { max-width: 800px; margin: 0 auto 40px; padding: 25px; background-color: #111; border: 1px solid #333; border-left: 5px solid #FFD700; border-radius: 5px; color: #ccc; line-height: 1.6; font-size: 0.95rem; }
+.project-details h3 { color: #FFD700; border-bottom: 1px solid #333; padding-bottom: 15px; margin-top: 0; font-size: 1.3rem; }
+
+textarea#desc-input { width: 100%; background: #222; color: #fff; border: 1px solid #FFD700; padding: 15px; font-family: 'Kanit', sans-serif; resize: vertical; box-sizing: border-box; }
+.edit-btn { background: transparent; border: 1px solid #555; color: #888; width: auto; font-size: 0.8rem; padding: 5px 10px; }
+.edit-btn:hover { border-color: #FFD700; color: #FFD700; }
+.save-btn { width: auto; padding: 8px 20px; }
+.cancel-btn { width: auto; background: #333; color: white; border: 1px solid #555; padding: 8px 20px; }
+
+#security-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; color: #FFD700; display: flex; justify-content: center; align-items: center; z-index: 9999; visibility: hidden; }
+
+/* ... (CSS ส่วนบนเหมือนเดิม) ... */
+
+.slot { 
+    background: #0a0a0a; 
+    height: 250px; 
+    border: 2px dashed #333; 
+    border-radius: 10px; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    position: relative; 
+    overflow: hidden; 
+    transition: 0.3s; 
+    
+    /* ป้องกันการลากรูป */
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* --- ส่วนป้องกันการดาวน์โหลด (ใหม่) --- */
+
+/* 1. แสดงรูปเป็นพื้นหลัง (Background) แทน <img> */
+.slot-image-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-position: center;
+    background-size: contain; /* โชว์เต็มรูป */
+    background-repeat: no-repeat;
+    z-index: 1; /* อยู่ชั้นล่าง */
+}
+
+/* 2. แผ่นใสกันคลิก (Shield) */
+.transparent-shield {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 5; /* อยู่ทับบนรูป */
+    background: transparent; /* ใสไม่มีสี */
+    cursor: default; /* เมาส์ไม่เปลี่ยนรูปมือ */
+}
+
+/* ... (ส่วนปุ่มและ text เหมือนเดิม) ... */
+.delete-btn { z-index: 10; } /* ปุ่มลบต้องอยู่บนสุด */
+.desc-box { 
+    position: absolute; 
+    bottom: 0; 
+    background: rgba(255,215,0,0.9); 
+    color: black; 
+    width: 100%; 
+    text-align: center; 
+    font-size: 14px; 
+    padding: 8px 5px; 
+    font-weight: bold; 
+    z-index: 10; /* อยู่บนสุด */
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bridges คลังลับ</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="login-container">
+        <div class="login-box">
+            <h1>🚧 Bridges คลังลับ 🚧</h1>
+            <p>กรุณายืนยันตัวตน</p>
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+            <button onclick="login()">เข้าสู่ระบบ</button>
+            <p id="error-msg"></p>
+        </div>
+    </div>
+
+    <div id="dashboard-container" style="display: none;">
+        <div class="header">
+            <h2>🟡 Bridges คลังลับ</h2>
+            <div class="user-info">
+                <span>User: <span id="user-display"></span></span>
+                <button onclick="logout()" class="logout-btn">Log Out</button>
+            </div>
+        </div>
+        
+        <div class="warning-text">⚠️ พื้นที่หวงห้าม: ห้ามบันทึกภาพหน้าจอเด็ดขาด</div>
+
+        <div class="grid-container" id="file-grid"></div>
+
+        <div class="project-details">
+            <div id="admin-controls" style="display: none; text-align: right; margin-bottom: 10px;">
+                <button onclick="enableEdit()" class="edit-btn">✏️ แก้ไขเนื้อหา</button>
+            </div>
+
+            <div id="desc-content">Loading...</div>
+
+            <div id="editor-area" style="display: none;">
+                <textarea id="desc-input" rows="10"></textarea>
+                <div style="margin-top: 10px; text-align: right;">
+                    <button onclick="saveDescription()" class="save-btn">💾 บันทึก</button>
+                    <button onclick="cancelEdit()" class="cancel-btn">ยกเลิก</button>
+                </div>
+                <p style="font-size: 0.8rem; color: #888; margin-top:5px;">*รองรับ HTML Tags</p>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="fileInput" style="display: none;">
+
+    <div id="security-overlay">
+        <h1>⚠️ SECURITY MODE</h1>
+        <p>Bridges คลังลับ: ไม่อนุญาตให้บันทึกภาพ</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
